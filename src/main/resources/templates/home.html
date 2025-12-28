@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Home Page</title>
+</head>
+<body>
+<h2>HOME PAGE</h2>
+<p>Welcome, <span th:text="${#authentication.name}">User</span>!</p>
+
+<!-- MEMBER favorite button -->
+<form th:if="${#authorization.expression('hasRole(''MEMBER'')')}" th:action="@{/favourites}" method="get">
+    <button type="submit">Save as Favorite</button>
+</form>
+
+<!-- CASTER edit/delete buttons -->
+<form th:if="${#authorization.expression('hasRole(''CASTER'')')}" th:action="@{/edit}" method="get">
+    <button type="submit">Edit Match</button>
+</form>
+
+<!-- Logout -->
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Logout</button>
+</form>
+
+</body>
+</html>
